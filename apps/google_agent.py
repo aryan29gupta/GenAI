@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_community.utilities import GoogleSerperAPIWrapper
 from langchain.agents import create_agent
+from langgraph.checkpoint.memory import MemorySaver
 
 load_dotenv(override=True)
 
@@ -13,12 +14,14 @@ model = ChatGoogleGenerativeAI(
 
 # Google Serper Search
 search = GoogleSerperAPIWrapper()
+memory = MemorySaver()
 
 # Create Agent
 agent = create_agent(
     model=model,
     tools=[search.run],
-    system_prompt="You are an agent and can search for any question on google."
+    system_prompt="You are an agent and can search for any question on google.",
+    checkpointer=memory
 )
 
 # Normal Chatbot with Google Search
@@ -33,6 +36,7 @@ while True:
         "messages": [
             {"role": "user", "content": query}
         ]
-    })
+    },
+    {"configurable": {"thread_id": "abcd"}})
 
     print("AI:", response["messages"][-1].content[0]['text'])
