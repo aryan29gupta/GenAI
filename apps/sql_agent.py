@@ -90,4 +90,5 @@ if prompt:
 #     )
 
 #     result = response["messages"][-1].content[0]['text']
+
 #     print("AI: ", result)
