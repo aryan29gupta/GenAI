@@ -9,6 +9,8 @@
 /.venv/
 **/venv/
 **/.venv/
+/images/
+/data/
 
 # Python cache and compiled files
 __pycache__/
